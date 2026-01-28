@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Randomizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">🎲</div>
+        <div>
+          <h1>Randomizer</h1>
+          <p class="sub">Фіолетово-синій • 2 режими • зручно</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Режими">
+        <button class="tab active" data-mode="number" role="tab" aria-selected="true">Число</button>
+        <button class="tab" data-mode="name" role="tab" aria-selected="false">Ім’я</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <!-- MODE: NUMBER -->
+      <div class="mode mode-number show" data-mode-panel="number">
+        <h2>Рандомне число</h2>
+        <p class="hint">Вкажи діапазон і натисни “Згенерувати”.</p>
+
+        <div class="grid">
+          <label class="field">
+            <span>Мінімум</span>
+            <input id="min" type="number" inputmode="numeric" value="1" />
+          </label>
+
+          <label class="field">
+            <span>Максимум</span>
+            <input id="max" type="number" inputmode="numeric" value="100" />
+          </label>
+
+          <label class="field">
+            <span>Кількість</span>
+            <input id="count" type="number" inputmode="numeric" min="1" max="50" value="1" />
+          </label>
+
+          <label class="field checkbox">
+            <span>Без повторів</span>
+            <input id="unique" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="genNumber">Згенерувати</button>
+          <button class="btn ghost" id="swap">Поміняти місцями</button>
+          <button class="btn ghost" id="copyNumber">Скопіювати</button>
+        </div>
+
+        <div class="result" id="numberResult" aria-live="polite">—</div>
+      </div>
+
+      <!-- MODE: NAME -->
+      <div class="mode mode-name" data-mode-panel="name">
+        <h2>Рандомне ім’я зі списку</h2>
+        <p class="hint">Впиши імена (кожне з нового рядка або через кому) — і вибери випадкове.</p>
+
+        <label class="field">
+          <span>Список імен</span>
+          <textarea id="names" rows="6" placeholder="Наприклад:
+Андрій
+Олег
+Марія
+Софія"></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="btn primary" id="genName">Вибрати ім’я</button>
+          <button class="btn ghost" id="shuffle">Перемішати список</button>
+          <button class="btn ghost" id="clearNames">Очистити</button>
+          <button class="btn ghost" id="copyName">Скопіювати</button>
+        </div>
+
+        <div class="result" id="nameResult" aria-live="polite">—</div>
+      </div>
+
+      <footer class="foot">
+        <span class="chip">Enter = генерувати</span>
+        <span class="chip">Зберігає список імен</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
